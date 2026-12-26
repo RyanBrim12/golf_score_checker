@@ -1,4 +1,5 @@
 import type { GolferScore } from '@/lib/types';
+import React from 'react';
 
 interface GolferScoreCardProps {
   golfer: GolferScore;

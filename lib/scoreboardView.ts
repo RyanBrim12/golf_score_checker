@@ -2,7 +2,7 @@ import type { GolferScore } from './types';
 
 export function getInitialScoreboardDate(now: Date = new Date()): string {
   const yesterday = new Date(now);
-  yesterday.setDate(now.getDate() - 1);
+  yesterday.setUTCDate(now.getUTCDate() - 1);
   return yesterday.toISOString().slice(0, 10);
 }
 
@@ -24,10 +24,10 @@ export function filterGolfers(golfers: GolferScore[], search: string): GolferSco
 export function sortGolfers(golfers: GolferScore[]): GolferScore[] {
   return [...golfers].sort((a, b) => {
     if (a.status !== b.status) {
-      if (a.status === 'no-score') return -1;
-      if (b.status === 'no-score') return 1;
-      if (a.status === 'matched') return -1;
-      return 1;
+      const priority = (status: GolferScore['status']) =>
+        status === 'no-score' ? 0 : status === 'matched' ? 1 : 2;
+      const statusOrder = priority(a.status) - priority(b.status);
+      if (statusOrder !== 0) return statusOrder;
     }
     if (a.lastName !== b.lastName) return a.lastName < b.lastName ? -1 : 1;
     if (a.firstName !== b.firstName) return a.firstName < b.firstName ? -1 : 1;
