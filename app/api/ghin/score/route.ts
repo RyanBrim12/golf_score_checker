@@ -47,7 +47,12 @@ export async function GET(request: Request) {
       return NextResponse.json({ score: null, status: 'no-score' });
     }
 
-    if (courseId && scoreEntry.course_id && scoreEntry.course_id !== courseId) {
+    if (
+      courseId &&
+      scoreEntry.course_id !== undefined &&
+      scoreEntry.course_id !== null &&
+      String(scoreEntry.course_id) !== courseId
+    ) {
       return NextResponse.json({ score: null, status: 'no-score' });
     }
 

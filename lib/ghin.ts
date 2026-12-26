@@ -16,6 +16,14 @@ function normalizeUsedFlag(value: boolean | 'true' | 'false' | null | undefined)
   return null;
 }
 
+function courseIdsMatch(
+  courseId: string | number | null | undefined,
+  configuredCourseId?: string,
+): boolean {
+  if (!configuredCourseId) return true;
+  return courseId !== null && courseId !== undefined && String(courseId) === configuredCourseId;
+}
+
 async function searchGolfers(
   ghin: ReturnType<typeof createGhinClient>,
   name: string,
@@ -142,7 +150,7 @@ async function fetchScoreForDate(
     .catch((error: unknown) => parseGhinScoreError(error));
 
   const score = scoreResponse?.scores?.[0];
-  if (!score || score.course_id !== courseId) return null;
+  if (!score || !courseIdsMatch(score.course_id, courseId)) return null;
   return score;
 }
 
