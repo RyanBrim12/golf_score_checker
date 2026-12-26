@@ -14,6 +14,7 @@ yarn-error.log
 # Environment variables
 .env
 .env.local
+.env.test
 .env.*.local
 
 # Logs
@@ -33,7 +34,8 @@ Thumbs.db
 next-env.d.ts
 
 # Production
-.github/
+.github/*
+!.github/workflows/
 test.*
 
 # Database

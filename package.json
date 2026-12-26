@@ -11,11 +11,13 @@
   "devDependencies": {
     "@prisma/adapter-pg": "6.12.0",
     "@prisma/client": "6.12.0",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26.0.1",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@types/sqlite3": "^3.1.11",
     "autoprefixer": "^10.5.2",
+    "jsdom": "^29.1.1",
     "postcss": "^8.5.23",
     "prettier": "^3.10.1",
     "prisma": "6.12.0",
@@ -23,7 +25,8 @@
     "sqlite3": "^6.0.1",
     "tailwindcss": "^3.4.17",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
   },
   "scripts": {
     "dev": "next dev",
@@ -32,6 +35,14 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:integration": "node scripts/test-db.mjs integration",
+    "test:all": "npm run format:check && npm run typecheck && npm run build && npm run test:unit && npm run test:integration",
+    "test:db:start": "docker compose -f docker-compose.test.yml up -d --wait",
+    "test:db:stop": "docker compose -f docker-compose.test.yml down",
+    "test:db:clean": "docker compose -f docker-compose.test.yml down -v",
+    "test:db:reset": "node scripts/test-db.mjs reset",
     "generate:auth-hash": "node scripts/generate-auth-hash.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
