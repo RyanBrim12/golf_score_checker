@@ -7,7 +7,9 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@spicygolf/ghin', () => ({
-  GhinClient: vi.fn(() => ({ golfers: { getScores: mocks.getScores } })),
+  GhinClient: vi.fn(function () {
+    return { golfers: { getScores: mocks.getScores } };
+  }),
 }));
 vi.mock('@/lib/ghin', () => ({
   parseGhinScoreError: mocks.parseGhinScoreError,

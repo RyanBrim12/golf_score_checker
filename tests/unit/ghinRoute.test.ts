@@ -7,9 +7,9 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@spicygolf/ghin', () => ({
-  GhinClient: vi.fn(() => ({
-    golfers: { getOne: mocks.getOne, search: mocks.search },
-  })),
+  GhinClient: vi.fn(function () {
+    return { golfers: { getOne: mocks.getOne, search: mocks.search } };
+  }),
 }));
 vi.mock('@/lib/serverConfig', () => ({ getGhinConfig: mocks.getGhinConfig }));
 vi.mock('@/lib/database', () => ({

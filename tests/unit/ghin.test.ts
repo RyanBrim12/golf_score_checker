@@ -9,13 +9,15 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@spicygolf/ghin', () => ({
-  GhinClient: vi.fn(() => ({
-    golfers: {
-      getOne: mocks.getOne,
-      getScores: mocks.getScores,
-      search: mocks.search,
-    },
-  })),
+  GhinClient: vi.fn(function () {
+    return {
+      golfers: {
+        getOne: mocks.getOne,
+        getScores: mocks.getScores,
+        search: mocks.search,
+      },
+    };
+  }),
 }));
 vi.mock('@/lib/database', () => ({
   createMatch: mocks.createMatch,

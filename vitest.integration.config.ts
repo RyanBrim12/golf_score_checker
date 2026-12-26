@@ -12,11 +12,7 @@ export default defineConfig({
     setupFiles: ['./tests/setup/database.ts'],
     include: ['tests/integration/**/*.test.ts'],
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        singleFork: true,
-      },
-    },
+    maxWorkers: 1,
     fileParallelism: false,
     testTimeout: 10_000,
     hookTimeout: 10_000,
