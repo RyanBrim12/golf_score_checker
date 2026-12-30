@@ -69,10 +69,10 @@ describe('Club Caddie integration boundary', () => {
     ).rejects.toThrow('Unable to fetch Club Caddie tee sheet for 2026-02-01.');
   });
 
-  it('extracts unique non-empty golfers from Green elements', () => {
+  it('extracts unique golfers and associates their tee times', () => {
     expect(
       parseGolfersFromTeeSheet(
-        '<div class="Green"> Ada Lovelace </div><span class="Green">Ada Lovelace</span><p class="Green">Grace Hopper</p><p class="Green"> </p>',
+        '<div class="slotTime">8:00 AM</div><div class="Green"> Ada Lovelace </div><span class="Green">Ada Lovelace</span><div class="slotTime">8:10 AM</div><p class="Green">Grace Hopper</p><p class="Green"> </p>',
       ),
     ).toEqual([
       {
@@ -80,12 +80,14 @@ describe('Club Caddie integration boundary', () => {
         name: 'Ada Lovelace',
         firstName: 'Ada',
         lastName: 'Lovelace',
+        timeSlot: '8:00 AM',
       },
       {
         clubCaddieName: 'Grace Hopper',
         name: 'Grace Hopper',
         firstName: 'Grace',
         lastName: 'Hopper',
+        timeSlot: '8:10 AM',
       },
     ]);
   });

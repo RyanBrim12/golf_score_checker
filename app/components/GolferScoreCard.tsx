@@ -66,7 +66,12 @@ export default function GolferScoreCard({
         className="w-full transition active:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 md:hidden"
       >
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-slate-900">{golfer.clubCaddieName}</p>
+          <div className="text-left">
+            <p className="text-sm font-semibold text-slate-900">{golfer.clubCaddieName}</p>
+            {golfer.timeSlot ? (
+              <p className="text-xs text-slate-500">Tee time: {golfer.timeSlot}</p>
+            ) : null}
+          </div>
           {isUpdating ? (
             <div className="flex items-center gap-1.5 text-xs font-medium text-blue-600 shrink-0">
               <svg className="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
@@ -119,6 +124,9 @@ export default function GolferScoreCard({
       <div className="hidden md:grid md:items-center md:gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_auto_minmax(0,0.8fr)]">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-slate-900">{golfer.clubCaddieName}</p>
+          {golfer.timeSlot ? (
+            <p className="text-xs text-slate-500">Tee time: {golfer.timeSlot}</p>
+          ) : null}
         </div>
         <div className="min-w-0">
           <button

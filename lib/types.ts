@@ -3,6 +3,7 @@ export type ClubCaddieGolfer = {
   name: string;
   firstName: string;
   lastName: string;
+  timeSlot?: string;
 };
 
 export type GhinGolfer = {
@@ -16,6 +17,7 @@ export type GolferScore = {
   clubCaddieName: string;
   firstName: string;
   lastName: string;
+  timeSlot?: string;
   matchedFirstName?: string;
   matchedLastName?: string;
   ghinNumber?: number;

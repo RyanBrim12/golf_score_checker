@@ -14,6 +14,7 @@ describe('GolferScoreCard', () => {
           clubCaddieName: 'Ada Lovelace',
           firstName: 'Ada',
           lastName: 'Lovelace',
+          timeSlot: '8:10 AM',
           status: 'matched',
           score: 79,
           postedAt: '2026-05-03T12:00:00.000Z',
@@ -24,6 +25,7 @@ describe('GolferScoreCard', () => {
     );
 
     expect(container.textContent).toMatch(/LATE/i);
+    expect(screen.getAllByText('Tee time: 8:10 AM')).toHaveLength(2);
     fireEvent.click(screen.getAllByRole('button', { name: /Ada Lovelace/i })[0]);
     expect(onMatchClick).toHaveBeenCalledOnce();
   });

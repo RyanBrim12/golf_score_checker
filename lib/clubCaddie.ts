@@ -53,22 +53,36 @@ export async function fetchTeeSheetHtml(
 }
 
 export function parseGolfersFromTeeSheet(html: string): ClubCaddieGolfer[] {
-  const parsed = parse(html).querySelectorAll('.Green');
-  const golferTexts = Array.from(
+  const parsed = parse(html).querySelectorAll('.Green, .slotTime');
+  const filtered = Array.from(
     new Set(
-      parsed
-        .map((element) => element.textContent?.trim())
-        .filter((value): value is string => Boolean(value)),
+      parsed.map((element) => ({
+        isTime: element.classList.contains('slotTime'),
+        text: element.textContent?.trim(),
+      })),
     ),
   );
 
-  return golferTexts.map((value) => {
-    const parts = value.split(/\s+/).filter(Boolean);
+  const golferTexts: { time: string; name: string }[] = [];
+  const golferNames = new Set<string>();
+  let curr_time = '';
+  for (const element of filtered) {
+    if (element.isTime) {
+      curr_time = element.text;
+    } else if (element.text && !golferNames.has(element.text)) {
+      golferNames.add(element.text);
+      golferTexts.push({ time: curr_time, name: element.text });
+    }
+  }
+
+  return golferTexts.map(({ time, name }) => {
+    const parts = name.split(/\s+/).filter(Boolean);
     return {
-      clubCaddieName: value,
-      name: value,
+      clubCaddieName: name,
+      name: name,
       firstName: parts[0] ?? '',
       lastName: parts.slice(1).join(' '),
+      timeSlot: time,
     };
   });
 }

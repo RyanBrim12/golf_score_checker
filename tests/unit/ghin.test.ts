@@ -37,6 +37,7 @@ const golfer: ClubCaddieGolfer = {
   name: 'Ada Lovelace',
   firstName: 'Ada',
   lastName: 'Lovelace',
+  timeSlot: '8:10 AM',
 };
 
 describe('GHIN response error parsing', () => {
@@ -103,6 +104,7 @@ describe('GHIN score retrieval', () => {
         clubCaddieName: 'Ada Lovelace',
         firstName: 'Ada',
         lastName: 'Lovelace',
+        timeSlot: '8:10 AM',
         matchedFirstName: 'Ada',
         matchedLastName: 'Lovelace',
         ghinNumber: 1234,
