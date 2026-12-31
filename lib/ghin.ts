@@ -176,6 +176,7 @@ function formatScoreResult(
       clubCaddieName: golfer.clubCaddieName,
       firstName: golfer.firstName,
       lastName: golfer.lastName,
+      ...(golfer.timeSlot ? { timeSlot: golfer.timeSlot } : {}),
       status: 'unmatched',
       message: message ?? 'No GHIN golfer match found.',
     };
@@ -186,6 +187,7 @@ function formatScoreResult(
       clubCaddieName: golfer.clubCaddieName,
       firstName: golfer.firstName,
       lastName: golfer.lastName,
+      ...(golfer.timeSlot ? { timeSlot: golfer.timeSlot } : {}),
       matchedFirstName: bestMatch.first_name,
       matchedLastName: bestMatch.last_name,
       ghinNumber: bestMatch.ghin,
@@ -199,6 +201,7 @@ function formatScoreResult(
     clubCaddieName: golfer.clubCaddieName,
     firstName: golfer.firstName,
     lastName: golfer.lastName,
+    ...(golfer.timeSlot ? { timeSlot: golfer.timeSlot } : {}),
     matchedFirstName: bestMatch.first_name,
     matchedLastName: bestMatch.last_name,
     ghinNumber: bestMatch.ghin,

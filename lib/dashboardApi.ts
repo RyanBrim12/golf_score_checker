@@ -72,6 +72,7 @@ function isGolferScore(value: unknown): value is GolferScore {
     typeof value.clubCaddieName === 'string' &&
     typeof value.firstName === 'string' &&
     typeof value.lastName === 'string' &&
+    isOptionalString(value.timeSlot) &&
     validStatuses.includes(String(value.status)) &&
     isOptionalString(value.matchedFirstName) &&
     isOptionalString(value.matchedLastName) &&
